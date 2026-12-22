@@ -132,28 +132,13 @@ function bookCard({title, author, driveId, url}){
   const card = el("div", "", "book"), face = el("div", "📘", "cover"), info = el("div", "", "info"), actions = el("div", "", "actions");
   info.append(el("div", displayTitle), el("small", displayAuthor));
   if (driveId || url) {
-    const read = el("button", "قراءة"), link = el("button", "تحميل");
+    const read = el("button", "قراءة");
     const finalUrl = url ? toProxyFile(url) : "";
-    const downloadUrl = driveId
-      ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId)
-      : finalUrl;
     read.onclick = () => driveId ? openBook(displayTitle, driveId) : window.open(finalUrl, "_blank", "noopener,noreferrer");
-    link.onclick = () => downloadFile(downloadUrl, displayTitle, link);
-    actions.append(read, link);
+    actions.append(read);
   }
   card.append(face, info, actions);
   return card;
-}
-
-function downloadFile(url, title, button){
-  const a = el("a", "");
-  a.href = url;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  a.style.display = "none";
-  document.body.append(a);
-  a.click();
-  a.remove();
 }
 
 // ---- قراءة رد الواجهة ----
