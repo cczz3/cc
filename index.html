@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتبة</title>
+<style>
+
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#edf2ff;background:#0b1220}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -20%,#263b66 0,transparent 55%),linear-gradient(145deg,#0b1220,#111c31 60%,#0b1220)}
+header{max-width:1080px;margin:28px auto 18px;padding:30px 20px;text-align:center;background:#141f33;border:1px solid #2b3b57;border-radius:22px;box-shadow:0 14px 38px #0005}
+header h1{margin:0 0 8px;font-size:1.9rem;color:#f8fafc;letter-spacing:.2px}
+header>div{color:#aebdd4;font-size:.95rem}
+#q{width:min(100%,520px);margin-top:22px;padding:13px 18px;border:1px solid #354966;border-radius:12px;background:#0c1729;color:#fff;font:inherit;outline:none}
+#q:focus{border-color:#7da8ef;box-shadow:0 0 0 3px #3b82f633}
+#q::placeholder{color:#8798b3}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:8px 16px 22px}
+nav button{padding:9px 17px;border:1px solid #405574;border-radius:10px;background:#1a2940;color:#e7eefb;font:inherit;cursor:pointer}
+nav button:hover{background:#263b5b;border-color:#7294c4}
+nav span{align-self:center;color:#c5d2e6;font-weight:bold}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;max-width:1080px;margin:auto;padding:0 18px 48px}
+.folder{min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 10px;border:1px solid #30435f;border-radius:16px;background:linear-gradient(155deg,#1b2a42,#142137);color:#f1f5fb;font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 8px 22px #0002;transition:transform .18s,border-color .18s,background .18s}
+.folder:hover{transform:translateY(-3px);border-color:#779bd0;background:linear-gradient(155deg,#243957,#192b45)}
+.folder i{font-style:normal;font-size:2.35rem;line-height:1.1;filter:saturate(.8)}
+.folder b{font-size:.9rem;line-height:1.5}
+.folder small{color:#9fb0ca;font-size:.75rem}
+.book{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid #30435f;border-radius:15px;background:#17243a;box-shadow:0 8px 22px #0002}
+.cover{min-height:105px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#233d62,#17263e);color:#dbeafe;font-size:3.2rem}
+.info{flex:1;padding:11px;color:#edf2ff;font-size:.85rem;line-height:1.6;overflow-wrap:anywhere}
+.info div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info small{color:#9fb0ca}
+.actions{display:flex;gap:7px;margin:0 9px 10px}
+.actions a,.actions button{flex:1;text-align:center;border:1px solid #5275a4;border-radius:9px;background:#315887;color:#fff;text-decoration:none;padding:8px 5px;font:inherit;font-size:.8rem;cursor:pointer}
+.actions a{background:#202f47;border-color:#405574}
+.actions a:hover,.actions button:hover{filter:brightness(1.15)}
+#reader{position:fixed;inset:0;z-index:10;background:#0b1220;display:flex;flex-direction:column}
+#reader[hidden]{display:none}
+.bar{display:flex;gap:10px;align-items:center;padding:12px;background:#17243a;border-bottom:1px solid #30435f}
+.bar b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar button{border:0;border-radius:9px;background:#315887;color:#fff;padding:9px 16px;font:inherit}
+#frame{flex:1;width:100%;border:0;background:#fff}
+main>p{grid-column:1/-1;text-align:center;color:#b8c6dc;padding:20px}
+.slot{display:contents}
+main>details{grid-column:1/-1}
+.raw{font-size:.7rem;margin:0 6px 8px;color:#aebdd4}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto}
+main p a{color:#9fc4ff}
+@media(max-width:599px){header{margin:12px 12px 14px;padding:24px 14px}header h1{font-size:1.5rem}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 32px}.folder{min-height:125px;padding:14px 7px}.folder i{font-size:2.1rem}.actions{flex-direction:column}}
+@media(min-width:600px){main{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 المكتبه</h1>
+  <div>اقرأ وحمّل الكتب مجاناً</div>
+  <input id="q" type="search" placeholder="ابحث في مجلدات المنهج">
+</header>
+<nav id="cats"></nav>
+<main id="list"></main>
+<div id="reader" hidden>
+  <div class="bar"><b id="rtitle"></b><button id="close">✕ إغلاق</button></div>
+  <div id="holder" style="flex:1;display:flex"></div>
+</div>
+<script src="sudan.js"></script>
+<script>
+// إعدادات البروكسي الجديد (Cloudflare Worker)
+const PROXY_BASE = "https://cc-cczx.zxvxyz3.workers.dev";
+const API = PROXY_BASE + "/api";
+
+// حذف كلمة السودان / السوداني من جميع العناوين دون المساس بملف sudan.js
+const cleanTitle = text => String(text || "")
+  .replace(/السودانية|السودانيين|السوداني|السودان|سودانية|سوداني|سودان/g, "")
+  .replace(/\s*[-–—]\s*(?=[-–—]|$)/g, " ")
+  .replace(/\s{2,}/g, " ")
+  .replace(/^[-\s–—]+|[-\s–—]+$/g, "")
+  .trim();
+
+// تمرير روابط ملفات موقع المعلم عبر الوسيط لحماية عنوان IP للزوار
+function toProxyFile(url){
+  try {
+    const u = new URL(url, location.href);
+    if ((u.hostname === "www.almualm.com" || u.hostname === "almualm.com") && !u.pathname.startsWith("/wp-json/")) {
+      return PROXY_BASE + "/file?url=" + encodeURIComponent(u.href);
+    }
+  } catch {}
+  return url;
+}
+
+const nodes = new Map();   // كل صفوف ومواد المنهج
+(function index(n, parent){
+  nodes.set(n.id, Object.assign(n, {parent}));
+  n.c.forEach(x => index(x, n));
+})(SUDAN, null);
+
+let node = null;   // مجلد من المنهج
+let turn = 0;      // لتجاهل الردود القديمة
+const cache = new Map();
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
+const has = (text, q) => String(text || "").toLowerCase().includes(q.toLowerCase());
+
+function getJSON(path){
+  if (!cache.has(path)) {
+    const p = fetch(API + path).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    p.catch(() => cache.delete(path));
+    cache.set(path, p);
+  }
+  return cache.get(path);
+}
+
+function folder(name, note, image, open){
+  const f = el("button", "", "folder");
+  f.append(el("i", "📁"), el("b", cleanTitle(name)), el("small", note));
+  f.onclick = open;
+  return f;
+}
+function go(newCat, newNode){
+  node = newNode;
+  history.pushState({node: node && node.id}, "");
+  $("q").value = "";
+  show(); scrollTo(0, 0);
+}
+const nodeFolder = n => folder(n.t, n.c.length ? "المجلدات: " + n.c.length : "كتب المادة", n.img, () => go(null, n));
+
+// بطاقة كتاب: driveId لكتب Google Drive، و url لأي رابط آخر
+function bookCard({title, author, driveId, url}){
+  const displayTitle = cleanTitle(title) || "كتاب";
+  const displayAuthor = cleanTitle(author);
+  const card = el("div", "", "book"), face = el("div", "📘", "cover"), info = el("div", "", "info"), actions = el("div", "", "actions");
+  info.append(el("div", displayTitle), el("small", displayAuthor));
+  if (driveId || url) {
+    const read = el("button", "قراءة"), link = el("button", "تحميل");
+    const finalUrl = url ? toProxyFile(url) : "";
+    const downloadUrl = driveId
+      ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId)
+      : finalUrl;
+    read.onclick = () => driveId ? openBook(displayTitle, driveId) : window.open(finalUrl, "_blank", "noopener,noreferrer");
+    link.onclick = () => downloadFile(downloadUrl, displayTitle, link);
+    actions.append(read, link);
+  }
+  card.append(face, info, actions);
+  return card;
+}
+
+function downloadFile(url, title, button){
+  const a = el("a", "");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.style.display = "none";
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+// ---- قراءة رد الواجهة ----
+const driveIdOf = u => /(?:drive|docs)\.(?:google|usercontent\.google)\.com/.test(u) ? (u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/) || [])[1] : undefined;
+function findLinks(obj, out = []){
+  if (!obj || typeof obj !== "object") return out;
+  for (const [key, val] of Object.entries(obj)) {
+    if (typeof val === "string" && /^https?:\/\//i.test(val)) {
+      const image = /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(val);
+      const file = /\.(pdf|docx?|pptx?|zip|rar)(\?|$)|drive\.google|drive\.usercontent|mediafire/i.test(val) || /download|file|pdf|attachment/i.test(key);
+      if (!image && file && !out.includes(val)) out.push(val);
+    } else if (typeof val === "object") findLinks(val, out);
+  }
+  return out;
+}
+function listOf(data){
+  if (Array.isArray(data)) return data;
+  for (const k of ["files", "items", "data", "results"]) if (data && Array.isArray(data[k])) return data[k];
+  return [];
+}
+function titleOf(f){
+  const t = (f.title && f.title.rendered) || f.title || f.name;
+  return cleanTitle(typeof t === "string" ? t : "ملف") || "ملف";
+}
+function rawBox(data){
+  const d = el("details", "", "raw");
+  d.append(el("summary", "البيانات الخام"), el("pre", JSON.stringify(data, null, 2)));
+  return d;
+}
+
+// بطاقة ملف من المنهج: إن لم يوجد الرابط في القائمة نطلب تفاصيل الملف
+function apiCard(f, subject){
+  const holder = el("div", "", "slot");
+  const author = cleanTitle(subject.t) + (subject.parent ? " - " + cleanTitle(subject.parent.t) : "");
+  const draw = (links, detail) => {
+    if (!links.length) {
+      const card = bookCard({title: titleOf(f), author});
+      card.append(rawBox(detail));
+      holder.replaceChildren(card);
+      return;
+    }
+    holder.replaceChildren(...links.map((u, i) => bookCard({
+      title: titleOf(f) + (links.length > 1 ? " (" + (i + 1) + ")" : ""),
+      author, driveId: driveIdOf(u), url: u
+    })));
+  };
+  const links = findLinks(f);
+  if (links.length || !f.id) draw(links, f);
+  else {
+    holder.append(bookCard({title: titleOf(f), author: "جارٍ التحميل..."}));
+    getJSON("/files/" + f.id).then(d => draw(findLinks(d), d), e => draw([], {error: e.message}));
+  }
+  return holder;
+}
+
+async function showSubject(subject, q, mineTurn){
+  $("list").replaceChildren(el("p", "جارٍ تحميل الكتب..."));
+  try {
+    const data = await getJSON("/nodes/" + subject.id + "/files");
+    if (mineTurn !== turn) return;
+    const files = listOf(data).filter(f => has(titleOf(f), q));
+    $("list").replaceChildren(...files.map(f => apiCard(f, subject)));
+    if (!files.length) {
+      $("list").append(el("p", "لا توجد ملفات"));
+      if (!q) $("list").append(rawBox(data));
+    }
+  } catch (e) {
+    if (mineTurn !== turn) return;
+    $("list").replaceChildren(el("p", "تعذر جلب الكتب: " + e.message));
+  }
+}
+
+function show(){
+  const q = $("q").value.trim(), mineTurn = ++turn;
+  $("cats").replaceChildren();
+  if (node) {
+    const back = el("button", "→ رجوع");
+    back.onclick = () => history.back();
+    $("cats").append(back, el("span", "📂 " + cleanTitle(node.t)));
+    // إذا كان هذا آخر مجلد (مادة دراسية)، اجلب ملفات المادة من API.
+    if (!node.c.length) return showSubject(node, q, mineTurn);
+    $("list").replaceChildren(...node.c.filter(n => has(cleanTitle(n.t), q)).map(nodeFolder));
+  } else {
+    // اعرض مجلدات المنهج مباشرة
+    const folders = SUDAN.c.filter(n => has(cleanTitle(n.t), q));
+    $("list").replaceChildren(...folders.map(nodeFolder));
+    if (q) {
+      const subjects = [...nodes.values()].filter(n => !n.c.length && has(cleanTitle(n.t) + " " + cleanTitle(n.parent ? n.parent.t : ""), q));
+      $("list").replaceChildren(...subjects.map(n => folder(n.t, n.parent ? cleanTitle(n.parent.t) : "", n.img, () => go(null, n))));
+    }
+  }
+  if (!($("list").children.length)) $("list").append(el("p", "لا توجد نتائج"));
+}
+
+function openBook(title, driveId){
+  const f = el("iframe");
+  f.id = "frame";
+  f.src = "https://drive.google.com/file/d/" + encodeURIComponent(driveId) + "/preview";
+  $("holder").replaceChildren(f);
+  $("rtitle").textContent = cleanTitle(title);
+  $("reader").hidden = false;
+  document.body.style.overflow = "hidden";
+  history.pushState({node: node && node.id, reading: true}, "");
+}
+function closeBook(){
+  $("reader").hidden = true;
+  $("holder").replaceChildren();
+  document.body.style.overflow = "";
+}
+$("close").onclick = () => history.back();
+window.onpopstate = e => {
+  closeBook();
+  const s = e.state || {};
+  node = s.node ? nodes.get(s.node) : null;
+  show();
+};
+$("q").oninput = show;
+history.replaceState(null, "");
+show();
+</script>
+</body>
+</html>
