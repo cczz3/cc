@@ -11,30 +11,32 @@
 body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#f4f8ff;background:#070d18}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bg-img) center/cover no-repeat fixed}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -10%,rgba(0,212,255,.12) 0,transparent 55%),linear-gradient(155deg,rgba(6,12,24,.34),rgba(10,20,38,.28) 60%,rgba(5,10,20,.42))}
-header{max-width:1080px;margin:24px auto 14px;padding:26px 18px;text-align:center;background:rgba(12,24,46,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,212,255,.36);border-radius:20px;box-shadow:0 0 12px rgba(0,212,255,.08),0 10px 26px rgba(0,0,0,.3)}
-header h1{margin:0 0 10px;font-size:clamp(2.2rem,4.8vw,3.3rem);font-weight:800;color:#7df9ff;letter-spacing:.3px;text-shadow:0 0 10px rgba(0,212,255,.8),0 0 22px rgba(0,162,255,.5),0 2px 8px rgba(0,0,0,.85)}
-header>div{color:#e6f0ff;font-size:1rem;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.85)}
-#q{width:min(100%,480px);margin-top:18px;padding:11px 16px;border:1px solid rgba(0,212,255,.38);border-radius:12px;background:rgba(8,16,32,.44);backdrop-filter:blur(8px);color:#ffffff;font:inherit;font-weight:500;outline:none;box-shadow:inset 0 0 6px rgba(0,212,255,.06)}
+header{max-width:1080px;margin:24px auto 14px;padding:26px 18px;text-align:center;background:rgba(12,24,46,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,212,255,.36);border-radius:20px;box-shadow:0 0 12px rgba(0,212,255,.08),0 10px 26px rgba(0,0,0,.3)}
+.top-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+header h1{margin:0;font-size:clamp(2.2rem,4.8vw,3.3rem);font-weight:800;color:#7df9ff;letter-spacing:.3px;text-shadow:0 0 10px rgba(0,212,255,.8),0 0 22px rgba(0,162,255,.5),0 2px 8px rgba(0,0,0,.85)}
+#clock{padding:7px 14px;border:1px solid rgba(0,212,255,.38);border-radius:12px;background:rgba(8,16,32,.34);color:#e6f8ff;font-size:.92rem;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.85);white-space:nowrap}
+header>div:not(.top-bar){color:#e6f0ff;font-size:1rem;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+#q{width:min(100%,480px);margin-top:18px;padding:11px 16px;border:1px solid rgba(0,212,255,.38);border-radius:12px;background:rgba(8,16,32,.32);backdrop-filter:blur(8px);color:#ffffff;font:inherit;font-weight:500;outline:none;box-shadow:inset 0 0 6px rgba(0,212,255,.06)}
 #q:focus{border-color:#5ce1ff;box-shadow:0 0 0 2px rgba(0,212,255,.22),0 0 10px rgba(0,212,255,.25)}
 #q::placeholder{color:#c4d6ef}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:6px 14px 18px}
-nav button{padding:8px 15px;border:1px solid rgba(0,212,255,.34);border-radius:10px;background:rgba(14,28,52,.4);backdrop-filter:blur(10px);color:#f0f6ff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 8px rgba(0,212,255,.07)}
+nav button{padding:8px 15px;border:1px solid rgba(0,212,255,.34);border-radius:10px;background:rgba(14,28,52,.26);backdrop-filter:blur(10px);color:#f0f6ff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 8px rgba(0,212,255,.07)}
 nav button:hover{background:rgba(0,162,255,.22);border-color:#7df9ff;box-shadow:0 0 12px rgba(0,212,255,.24)}
 nav span{align-self:center;color:#9beeff;font-weight:700;text-shadow:0 0 8px rgba(0,212,255,.4)}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-width:1080px;margin:auto;padding:0 16px 44px}
-.folder{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid rgba(0,212,255,.34);border-radius:14px;background:linear-gradient(155deg,rgba(18,36,66,.38),rgba(10,22,42,.3));backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);color:#f5f9ff;font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 0 10px rgba(0,212,255,.08),0 6px 16px rgba(0,0,0,.25);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
-.folder:hover{transform:translateY(-2px);border-color:#7df9ff;background:linear-gradient(155deg,rgba(24,52,92,.48),rgba(13,30,56,.38));box-shadow:0 0 14px rgba(0,212,255,.24),0 8px 20px rgba(0,0,0,.32)}
+.folder{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid rgba(0,212,255,.34);border-radius:14px;background:linear-gradient(155deg,rgba(18,36,66,.22),rgba(10,22,42,.16));backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#f5f9ff;font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 0 10px rgba(0,212,255,.08),0 6px 16px rgba(0,0,0,.25);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.folder:hover{transform:translateY(-2px);border-color:#7df9ff;background:linear-gradient(155deg,rgba(24,52,92,.32),rgba(13,30,56,.24));box-shadow:0 0 14px rgba(0,212,255,.24),0 8px 20px rgba(0,0,0,.32)}
 .folder i{font-style:normal;font-size:1.85rem;line-height:1.1;filter:drop-shadow(0 0 5px rgba(0,212,255,.3))}
 .folder b{font-size:.84rem;font-weight:700;line-height:1.4;color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .folder small{color:#d6e7ff;font-size:.7rem;font-weight:500}
-.book{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(0,212,255,.34);border-radius:13px;background:rgba(14,28,52,.36);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);box-shadow:0 0 10px rgba(0,212,255,.08),0 6px 16px rgba(0,0,0,.25)}
-.cover{min-height:82px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(0,180,255,.18),rgba(12,26,48,.38));color:#e6f7ff;font-size:2.4rem;border-bottom:1px solid rgba(0,212,255,.2)}
+.book{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(0,212,255,.34);border-radius:13px;background:rgba(14,28,52,.2);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 0 10px rgba(0,212,255,.08),0 6px 16px rgba(0,0,0,.25)}
+.cover{min-height:82px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(0,180,255,.12),rgba(12,26,48,.2));color:#e6f7ff;font-size:2.4rem;border-bottom:1px solid rgba(0,212,255,.2)}
 .info{flex:1;padding:9px;color:#f5f9ff;font-size:.8rem;font-weight:500;line-height:1.5;overflow-wrap:anywhere;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .info div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
 .info small{color:#d6e7ff}
 .actions{display:flex;gap:6px;margin:0 8px 8px}
-.actions a,.actions button{flex:1;text-align:center;border:1px solid rgba(0,212,255,.45);border-radius:8px;background:rgba(0,145,255,.3);color:#ffffff;text-decoration:none;padding:6px 4px;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;box-shadow:0 0 6px rgba(0,212,255,.1)}
-.actions a{background:rgba(14,28,52,.45);border-color:rgba(0,212,255,.3)}
+.actions a,.actions button{flex:1;text-align:center;border:1px solid rgba(0,212,255,.45);border-radius:8px;background:rgba(0,145,255,.22);color:#ffffff;text-decoration:none;padding:6px 4px;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;box-shadow:0 0 6px rgba(0,212,255,.1)}
+.actions a{background:rgba(14,28,52,.28);border-color:rgba(0,212,255,.3)}
 .actions a:hover,.actions button:hover{filter:brightness(1.18);box-shadow:0 0 10px rgba(0,212,255,.3)}
 #reader{position:fixed;inset:0;z-index:10;background:rgba(7,13,24,.92);backdrop-filter:blur(10px);display:flex;flex-direction:column}
 #reader[hidden]{display:none}
@@ -55,7 +57,10 @@ main p a{color:#7df9ff}
 </head>
 <body>
 <header>
-  <h1>📚المكتبة</h1>
+  <div class="top-bar">
+    <h1>📚المكتبة</h1>
+    <div id="clock"></div>
+  </div>
   <div>اقرأ أو حمّل كتباً </div>
   <input id="q" type="search" placeholder=" اذا تعذر جلب الكتب شغل 💡vpn💡 ">
 </header>
@@ -95,6 +100,38 @@ const nodes = new Map();   // كل صفوف ومواد المنهج
   nodes.set(n.id, Object.assign(n, {parent}));
   n.c.forEach(x => index(x, n));
 })(SUDAN, null);
+
+// تبديل ترتيب مجلد الثاني متوسط مع الثالث متوسط في القائمة الرئيسية
+function swapGrades(list){
+  const arr = [...list];
+  const isSecond = n => /الثاني\s*المتوسط/.test(cleanTitle(n.t));
+  const isThird = n => /الثالث\s*المتوسط/.test(cleanTitle(n.t));
+  const i2 = arr.findIndex(isSecond);
+  const i3 = arr.findIndex(isThird);
+  if (i2 !== -1 && i3 !== -1) {
+    [arr[i2], arr[i3]] = [arr[i3], arr[i2]];
+  }
+  return arr;
+}
+
+function updateClock(){
+  const now = new Date();
+  const dateStr = new Intl.DateTimeFormat("ar-EG", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  }).format(now);
+  const timeStr = new Intl.DateTimeFormat("ar-EG", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  }).format(now);
+  const elClock = document.getElementById("clock");
+  if (elClock) elClock.textContent = `${dateStr} — ${timeStr}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
 
 let node = null;   // مجلد من المنهج
 let turn = 0;      // لتجاهل الردود القديمة
@@ -224,7 +261,7 @@ function show(){
     $("list").replaceChildren(...node.c.filter(n => has(cleanTitle(n.t), q)).map(nodeFolder));
   } else {
     // اعرض مجلدات المنهج مباشرة
-    const folders = SUDAN.c.filter(n => has(cleanTitle(n.t), q));
+    const folders = swapGrades(SUDAN.c.filter(n => has(cleanTitle(n.t), q)));
     $("list").replaceChildren(...folders.map(nodeFolder));
     if (q) {
       const subjects = [...nodes.values()].filter(n => !n.c.length && has(cleanTitle(n.t) + " " + cleanTitle(n.parent ? n.parent.t : ""), q));
