@@ -6,14 +6,14 @@
 <title>المكتبة الذهبية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg-img:url("./acca.png");
 --gold:#d9ae5f;--gold-hi:#ffe9ae;--ivory:#f8f0dc;--muted:#d4c4a0;--ink:#140e09;
---line:rgba(226,182,90,.45);--head:"Aref Ruqaa","Amiri","Traditional Arabic",serif;
+--line:rgba(226,182,90,.45);--head:"Noto Naskh Arabic","Segoe UI",Tahoma,serif;
 --foil:linear-gradient(180deg,#fff4cc 0%,#eac573 45%,#b07c2c 62%,#f3d58c 100%)}
-body{margin:0;min-height:100vh;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ivory);background:#0b0907;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:var(--head);color:var(--ivory);background:#0b0907;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bg-img) center/cover no-repeat fixed}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 45% at 50% 0,rgba(255,196,96,.20),transparent 70%),radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.6) 100%)}
 
@@ -94,6 +94,34 @@ footer .ornament{width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:599px){header{margin:14px 14px 16px;padding:26px 14px 22px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:4px 16px 26px}.folder{min-height:158px}.actions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{max-width:760px;margin:12px auto 10px;padding:16px 14px 14px;border-radius:90px 90px 18px 18px/36px 36px 18px 18px}
+.crest{width:32px;height:32px;margin-bottom:0}
+.top-bar{gap:2px;margin-bottom:4px}
+header h1{font-size:2.1rem;line-height:1.5}
+.ornament{margin:4px auto}
+header>.tagline{font-size:1rem}
+#clock{min-height:0;padding:1px 12px;font-size:.8rem}
+.search{margin-top:8px}
+#q{padding:8px 16px 8px 42px;font-size:1rem}
+.search::after{width:17px;height:17px;left:15px}
+nav{gap:8px;padding-bottom:12px}
+nav button,.bar button{padding:5px 16px;font-size:.95rem}
+nav span{padding:4px 16px;font-size:1rem}
+main{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;max-width:900px;padding:4px 14px 18px}
+.folder{min-height:112px;gap:4px;padding:12px 16px 12px 12px}
+.folder::before,.book::before{inset:5px 10px 5px 5px}
+.folder i{width:30px;height:30px}
+.folder b{font-size:1rem;font-weight:700}
+.folder small{font-size:.8rem;padding-top:2px}
+.book{padding:6px 9px 8px 5px}
+.cover{min-height:58px}
+.cover::after{width:36px;height:36px}
+.info{font-size:.9rem;padding:4px 5px 8px}
+.info small{font-size:.78rem}
+.actions a,.actions button{padding:4px;font-size:.9rem}
+footer{padding-bottom:18px}
+@media(max-width:599px){header{margin:10px 12px}main{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 11px;padding:4px 12px 18px}.folder{min-height:112px;padding:10px 13px 10px 8px}.folder b{font-size:.94rem}.folder small{font-size:.74rem}main:has(.book){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
