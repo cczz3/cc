@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xyz3.cc.cd/sitemap.xml
