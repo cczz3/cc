@@ -319,7 +319,7 @@ async function showSubject(subject, q, mineTurn){
     }
   } catch (e) {
     if (mineTurn !== turn) return;
-    $("list").replaceChildren(el("p", "تعذر جلب الكتب: " + e.message));
+    $("list").replaceChildren(el("p", "تعذر جلب الكتب حاول مع تشغيل vpn: " + e.message));
   }
 }
 
