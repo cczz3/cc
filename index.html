@@ -59,7 +59,7 @@ main>:nth-child(4n+4){--leather:#53321a;--leather2:#26150a}
 .slot:nth-child(4n+2) .book{--leather:#10402f;--leather2:#061c15}
 .slot:nth-child(4n+3) .book{--leather:#172c55;--leather2:#091227}
 .slot:nth-child(4n+4) .book{--leather:#53321a;--leather2:#26150a}
-.folder,.book{position:relative;overflow:hidden;border:1px solid rgba(255,218,140,.35);border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2));box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),inset -13px 0 0 -12px rgba(255,220,150,.4),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 16px 26px rgba(0,0,0,.6);animation:rise .5s ease backwards}
+.folder,.book{position:relative;overflow:hidden;border:1px solid rgba(255,218,140,.35);border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2));box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),inset -13px 0 0 -12px rgba(255,220,150,.4),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 16px 26px rgba(0,0,0,.6);animation:rise .5s ease both}
 .folder{min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px;color:var(--ivory);font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;transition:box-shadow .3s,border-color .3s}
 .folder::before,.book::before{content:"";position:absolute;inset:8px 14px 8px 8px;border:1px solid var(--line);outline:1px solid rgba(226,182,90,.2);outline-offset:-4px;border-radius:4px 10px 10px 4px;pointer-events:none}
 .folder::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,232,170,.28),transparent);transform:skewX(-18deg);transition:left .6s}
@@ -89,9 +89,10 @@ main>details{grid-column:1/-1}
 main>p{grid-column:1/-1;justify-self:center;margin:10px 0;padding:14px 30px;border:1px solid var(--line);border-radius:40px;background:rgba(16,11,7,.88);color:var(--gold-hi);font-weight:700;text-align:center}
 main p a{color:var(--gold-hi)}
 
-/* التأثيرات الحركية فقط (سحب مطاطي + انضغاط للأسفل + ارتداد انسيابي) */
-.folder,.book{touch-action:none;will-change:transform,border-radius;user-select:none}
+/* التأثيرات الحركية + السماح بتمرير الصفحة */
+.folder,.book{touch-action:pan-y;user-select:none}
 .folder.rubber-active,.book.rubber-active{z-index:20;animation:none!important;transition:none!important}
+.folder.rubber-done,.book.rubber-done{animation:none!important}
 
 /* القارئ */
 #reader{position:fixed;inset:0;z-index:10;background:rgba(12,8,5,.97);display:flex;flex-direction:column}
@@ -104,7 +105,7 @@ footer{display:flex;justify-content:center;padding:0 20px 34px}
 footer .ornament{width:100%}
 
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:599px){header{margin:14px 14px 16px;padding:26px 14px 22px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:4px 16px 26px}.folder{min-height:158px}.actions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -343,11 +344,9 @@ function show(){
     const back = el("button", "→ رجوع");
     back.onclick = () => history.back();
     $("cats").append(back, el("span", "📂 " + cleanTitle(node.t)));
-    // إذا كان هذا آخر مجلد (مادة دراسية)، اجلب ملفات المادة من API.
     if (!node.c.length) return showSubject(node, q, mineTurn);
     $("list").replaceChildren(...node.c.filter(n => has(cleanTitle(n.t), q)).map(nodeFolder));
   } else {
-    // اعرض مجلدات المنهج مباشرة
     const folders = swapGrades(SUDAN.c.filter(n => has(cleanTitle(n.t), q)));
     $("list").replaceChildren(...folders.map(nodeFolder));
     if (q) {
@@ -382,41 +381,45 @@ window.onpopstate = e => {
 };
 $("q").oninput = show;
 
-/* ---- محرك التأثيرات الحركية المطاطية فقط (انضغاط + تشوه سحب + ارتداد انسيابي) ---- */
+/* ---- محرك التأثيرات الحركية + تسليم التمرير للشاشة + منع الوميض ---- */
 function attachRubberMotion(card){
   if (card.dataset.rubberReady) return;
   card.dataset.rubberReady = "1";
 
+  // تثبيت البطاقة بعد انتهاء rise حتى لا تعيد الظهور/الاختفاء
+  card.addEventListener("animationend", () => {
+    card.classList.add("rubber-done");
+  }, { once: true });
+
   let isDown = false;
+  let scrollHandedOff = false;
   let moved = false;
   let startX = 0, startY = 0;
   let cardW = 120, cardH = 120;
   let grabNx = 0, grabNy = 0;
 
-  // القيم الحالية والمستهدفة + السرعات لفيزياء النابض
   let tx = 0, ty = 0, sx = 1, sy = 1, skewX = 0, skewY = 0, press = 0;
   let vtx = 0, vty = 0, vsx = 0, vsy = 0, vskx = 0, vsky = 0, vp = 0;
   let targetTx = 0, targetTy = 0, targetSx = 1, targetSy = 1, targetSkx = 0, targetSky = 0, targetP = 0;
   let animId = null;
 
   function apply(){
-    const sinkY = press * 5; // هبوط للأسفل عند الضغط
-    const expand = press * 0.085; // اتساع للجوانب عند الضغط
+    const sinkY = press * 5;
+    const expand = press * 0.085;
     const finalSx = sx + expand;
     const finalSy = sy - press * 0.055;
     card.style.transform = `translate3d(${tx.toFixed(2)}px, ${(ty + sinkY).toFixed(2)}px, 0) scale(${finalSx.toFixed(3)}, ${finalSy.toFixed(3)}) skew(${skewX.toFixed(2)}deg, ${skewY.toFixed(2)}deg)`;
-    // تقوس مطاطي دائري خفيف عند الضغط
     if (press > 0.01) {
       const r = (10 + press * 18).toFixed(1);
       card.style.borderRadius = `${r}px`;
-    } else {
+    } else if (!isDown) {
       card.style.borderRadius = "";
     }
   }
 
   function step(){
-    const k = 0.22; // قوة الشد
-    const d = 0.68; // التخميد الانسيابي
+    const k = 0.22;
+    const d = 0.68;
 
     vtx = (vtx + (targetTx - tx) * k) * d; tx += vtx;
     vty = (vty + (targetTy - ty) * k) * d; ty += vty;
@@ -433,11 +436,11 @@ function attachRubberMotion(card){
 
     apply();
 
-    if (moving || isDown) {
+    if (moving || (isDown && !scrollHandedOff)) {
       animId = requestAnimationFrame(step);
     } else {
       tx = 0; ty = 0; sx = 1; sy = 1; skewX = 0; skewY = 0; press = 0;
-      card.style.transform = "";
+      card.style.transform = "translate3d(0,0,0)";
       card.style.borderRadius = "";
       card.classList.remove("rubber-active");
       animId = null;
@@ -450,6 +453,7 @@ function attachRubberMotion(card){
 
   card.addEventListener("pointerdown", e => {
     isDown = true;
+    scrollHandedOff = false;
     moved = false;
     const rect = card.getBoundingClientRect();
     cardW = rect.width || 120;
@@ -459,28 +463,34 @@ function attachRubberMotion(card){
     grabNx = ((e.clientX - rect.left) / cardW) - 0.5;
     grabNy = ((e.clientY - rect.top) / cardH) - 0.5;
 
-    targetP = 1; // انضغاط للأسفل + اتساع للجوانب
-    card.classList.add("rubber-active");
+    targetP = 1;
+    card.classList.add("rubber-done", "rubber-active");
     ensureLoop();
   });
 
   window.addEventListener("pointermove", e => {
     if (!isDown) return;
-    let dx = e.clientX - startX;
-    let dy = e.clientY - startY;
-    const rawDist = Math.hypot(dx, dy);
+    const rawDx = e.clientX - startX;
+    const rawDy = e.clientY - startY;
+    const rawDist = Math.hypot(rawDx, rawDy);
     if (rawDist > 6) moved = true;
 
-    // الحد الأقصى للامتطاط = ربع حجم البطاقة
     const maxX = cardW * 0.25;
     const maxY = cardH * 0.25;
-    dx = Math.max(-maxX, Math.min(maxX, dx));
-    dy = Math.max(-maxY, Math.min(maxY, dy));
+
+    // إذا تجاوز السحب حد التمطط أو كان عمودياً للتمرير، سلّم التمرير للشاشة مع إبقاء التشوه حتى الإفلات
+    if (!scrollHandedOff && (Math.abs(rawDy) > maxY * 1.15 && Math.abs(rawDy) > Math.abs(rawDx) * 1.25)) {
+      scrollHandedOff = true;
+      card.classList.remove("rubber-active");
+      return;
+    }
+
+    const dx = Math.max(-maxX, Math.min(maxX, rawDx));
+    const dy = Math.max(-maxY, Math.min(maxY, rawDy));
 
     const nx = dx / maxX;
     const ny = dy / maxY;
 
-    // البطاقة شبه ثابتة مع انزياح خفيف وتشوه مطاطي حسب اتجاه ومكان السحب
     targetTx = dx * 0.32;
     targetTy = dy * 0.32;
     targetSx = 1 + Math.abs(nx) * 0.22 - Math.abs(ny) * 0.08;
@@ -488,11 +498,12 @@ function attachRubberMotion(card){
     targetSkx = nx * (grabNy >= 0 ? -10 : 10) + ny * 3;
     targetSky = ny * (grabNx >= 0 ? -10 : 10) + nx * 3;
     ensureLoop();
-  });
+  }, { passive: true });
 
   const release = () => {
     if (!isDown) return;
     isDown = false;
+    scrollHandedOff = false;
     targetTx = 0; targetTy = 0;
     targetSx = 1; targetSy = 1;
     targetSkx = 0; targetSky = 0;
@@ -503,7 +514,6 @@ function attachRubberMotion(card){
   window.addEventListener("pointerup", release);
   window.addEventListener("pointercancel", release);
 
-  // منع فتح المجلد/الكتاب عند السحب المطاطي المتعمد
   card.addEventListener("click", e => {
     if (moved) {
       e.preventDefault();
