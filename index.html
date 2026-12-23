@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المكتبة الذهبية | اقرأ وحمّل الكتب</title>
 <meta name="description" content="المكتبة الذهبية (المكتبه الذهبيه): اقرأ وحمّل الكتب المدرسية للمراحل الابتدائية والمتوسطة والثانوية.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://xyz3.cc.cd/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="المكتبة الذهبية">
 <meta property="og:title" content="المكتبة الذهبية">
 <meta property="og:url" content="https://xyz3.cc.cd/">
+<meta property="og:description" content="المكتبة الذهبية (المكتبه الذهبيه): اقرأ وحمّل الكتب المدرسية للمراحل الابتدائية والمتوسطة والثانوية.">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#140e09">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"المكتبة الذهبية","alternateName":["المكتبه الذهبيه","المكتبة الذهبيه","المكتبه الذهبية"],"url":"https://xyz3.cc.cd/"}
+{"@context":"https://schema.org","@type":"WebSite","name":"المكتبة الذهبية","alternateName":["المكتبه الذهبيه","المكتبة الذهبيه","المكتبه الذهبية"],"url":"https://xyz3.cc.cd/","inLanguage":"ar","description":"المكتبة الذهبية (المكتبه الذهبيه): اقرأ وحمّل الكتب المدرسية للمراحل الابتدائية والمتوسطة والثانوية."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +99,13 @@ main p a{color:var(--gold-hi)}
 .folder.rubber-active,.book.rubber-active{z-index:20;animation:none!important;transition:none!important}
 .folder.rubber-done,.book.rubber-done{animation:none!important}
 
+/* نبذة عن المكتبة */
+.about{max-width:760px;margin:0 auto 16px;padding:14px 18px;text-align:center;line-height:1.9;font-size:.95rem;color:var(--muted);background:rgba(16,11,7,.85);border:1px solid var(--line);border-radius:18px}
+.about h2{margin:0 0 6px;font-size:1.15rem;color:var(--gold-hi)}
+.about p{margin:6px 0}
+@media(max-width:599px){.about{margin:0 12px 16px}}
+body:has(#cats:not(:empty)) .about{display:none}
+
 /* القارئ */
 #reader{position:fixed;inset:0;z-index:10;background:rgba(12,8,5,.97);display:flex;flex-direction:column}
 #reader[hidden]{display:none}
@@ -153,6 +165,13 @@ footer{padding-bottom:18px}
 </header>
 <nav id="cats"></nav>
 <main id="list"></main>
+<section class="about">
+  <h2>عن المكتبة الذهبية</h2>
+  <p>المكتبة الذهبية مكتبة إلكترونية للكتب المدرسية، مرتبة حسب الصف والمادة ليصل الطالب والمعلم إلى الكتاب بسهولة.</p>
+  <p><b>المرحلة الابتدائية:</b> الصف الأول والثاني والثالث والرابع والخامس والسادس الابتدائي.</p>
+  <p><b>المرحلة المتوسطة:</b> الصف الأول والثاني والثالث المتوسط.</p>
+  <p><b>المرحلة الثانوية:</b> الصف الأول والثاني والثالث الثانوي.</p>
+</section>
 <footer aria-hidden="true"><div class="ornament"><i></i></div></footer>
 <div id="reader" hidden>
   <div class="bar"><b id="rtitle"></b><button id="close">✕ إغلاق</button></div>
