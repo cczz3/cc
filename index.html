@@ -261,7 +261,13 @@ function folder(name, note, image, open){
   f.onclick = open;
   return f;
 }
+// تسجيل حدث في GoatCounter (يُتجاهل إن حُجب العدّاد)
+function track(name){
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, title: name, event: true});
+}
+const pathName = n => (n.parent && n.parent.parent ? pathName(n.parent) + " / " : "") + cleanTitle(n.t);
 function go(newCat, newNode){
+  if (newNode) track("فتح: " + pathName(newNode));
   node = newNode;
   history.pushState({node: node && node.id}, "");
   $("q").value = "";
@@ -280,7 +286,10 @@ function bookCard({title, author, driveId, url}){
   if (driveId || url) {
     const read = el("button", "قراءة");
     const finalUrl = url ? toProxyFile(url) : "";
-    read.onclick = () => driveId ? openBook(displayTitle, driveId) : window.open(finalUrl, "_blank", "noopener,noreferrer");
+    read.onclick = () => {
+      track("قراءة: " + displayTitle + (displayAuthor ? " — " + displayAuthor : ""));
+      if (driveId) openBook(displayTitle, driveId); else window.open(finalUrl, "_blank", "noopener,noreferrer");
+    };
     actions.append(read);
   }
   card.append(face, info, actions);
@@ -453,5 +462,6 @@ if (start && start.parent) node = start;
 history.replaceState(node ? {node: node.id} : null, "");
 show();
 </script>
+<script data-goatcounter="https://xyz3.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
