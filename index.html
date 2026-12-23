@@ -56,7 +56,7 @@ nav button:hover,.bar button:hover{filter:brightness(1.1)}
 nav span{padding:6px 22px;border-radius:30px;border:1px solid var(--line);background:rgba(16,11,7,.85);color:var(--gold-hi);font-family:var(--head);font-size:1.2rem}
 
 /* الشبكة والمجلدات */
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;max-width:1080px;margin:auto;padding:4px 18px 30px}
+main{overflow-x:clip;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;max-width:1080px;margin:auto;padding:4px 18px 30px}
 .folder,.book{--leather:#4a1620;--leather2:#24080e}
 main>:nth-child(4n+2){--leather:#10402f;--leather2:#061c15}
 main>:nth-child(4n+3){--leather:#172c55;--leather2:#091227}
@@ -64,7 +64,7 @@ main>:nth-child(4n+4){--leather:#53321a;--leather2:#26150a}
 .slot:nth-child(4n+2) .book{--leather:#10402f;--leather2:#061c15}
 .slot:nth-child(4n+3) .book{--leather:#172c55;--leather2:#091227}
 .slot:nth-child(4n+4) .book{--leather:#53321a;--leather2:#26150a}
-.folder,.book{position:relative;overflow:hidden;border:1px solid rgba(255,218,140,.35);border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2));box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),inset -13px 0 0 -12px rgba(255,220,150,.4),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 16px 26px rgba(0,0,0,.6);animation:rise .5s ease both}
+.folder,.book{position:relative;overflow:hidden;border:1px solid rgba(255,218,140,.35);border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2));box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),inset -13px 0 0 -12px rgba(255,220,150,.4),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 16px 26px rgba(0,0,0,.6);animation:rise .5s ease backwards}
 .folder{min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px;color:var(--ivory);font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;transition:box-shadow .3s,border-color .3s}
 .folder::before,.book::before{content:"";position:absolute;inset:8px 14px 8px 8px;border:1px solid var(--line);outline:1px solid rgba(226,182,90,.2);outline-offset:-4px;border-radius:4px 10px 10px 4px;pointer-events:none}
 .folder::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,232,170,.28),transparent);transform:skewX(-18deg);transition:left .6s}
@@ -94,19 +94,6 @@ main>details{grid-column:1/-1}
 main>p{grid-column:1/-1;justify-self:center;margin:10px 0;padding:14px 30px;border:1px solid var(--line);border-radius:40px;background:rgba(16,11,7,.88);color:var(--gold-hi);font-weight:700;text-align:center}
 main p a{color:var(--gold-hi)}
 
-/* التأثيرات الحركية + السماح بتمرير الصفحة */
-.folder,.book{touch-action:pan-y;user-select:none}
-.folder.rubber-active,.book.rubber-active{z-index:20;animation:none!important;transition:none!important}
-.folder.rubber-done,.book.rubber-done{animation:none!important}
-
-/* نبذة عن المكتبة */
-.about{max-width:760px;margin:0 auto 16px;padding:14px 18px;text-align:center;line-height:1.9;font-size:.95rem;color:var(--muted);background:rgba(16,11,7,.85);border:1px solid var(--line);border-radius:18px}
-.about h2{margin:0 0 6px;font-size:1.15rem;color:var(--gold-hi)}
-.about p{margin:6px 0}
-.about a{color:var(--gold-hi)}
-@media(max-width:599px){.about{margin:0 12px 16px}}
-body:has(#cats:not(:empty)) .about{display:none}
-
 /* القارئ */
 #reader{position:fixed;inset:0;z-index:10;background:rgba(12,8,5,.97);display:flex;flex-direction:column}
 #reader[hidden]{display:none}
@@ -118,7 +105,7 @@ footer{display:flex;justify-content:center;padding:0 20px 34px}
 footer .ornament{width:100%}
 
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:599px){header{margin:14px 14px 16px;padding:26px 14px 22px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:4px 16px 26px}.folder{min-height:158px}.actions{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -149,6 +136,15 @@ main{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;max-widt
 .actions a,.actions button{padding:4px;font-size:.9rem}
 footer{padding-bottom:18px}
 @media(max-width:599px){header{margin:10px 12px}main{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 11px;padding:4px 12px 18px}.folder{min-height:112px;padding:10px 13px 10px 8px}.folder b{font-size:.94rem}.folder small{font-size:.74rem}main:has(.book){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* تأثيرات اللمس والانتقال: transform و opacity فقط لتبقى خفيفة */
+.folder,.book{touch-action:pan-y;user-select:none;transform:perspective(600px) translate3d(var(--dx,0px),var(--dy,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.folder.press,.book.press{--s:.95;border-color:var(--gold-hi);transition:transform .12s ease-out,border-color .12s}
+nav button,.bar button,.actions button,.about a{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+nav button:active,.bar button:active,.actions button:active,.about a:active{transform:scale(.93);transition-duration:.1s}
+#reader{animation:rise .5s ease backwards}
+.lite header h1{animation:none}
+@media(prefers-reduced-motion:reduce){.folder,.book{transform:none}}
 </style>
 </head>
 <body>
@@ -265,7 +261,7 @@ function go(newCat, newNode){
   node = newNode;
   history.pushState({node: node && node.id}, "");
   $("q").value = "";
-  show(); scrollTo(0, 0);
+  show(); scrollTo(0, 0); slide(-1);
 }
 const nodeFolder = n => folder(n.t, n.c.length ? "المجلدات: " + n.c.length : "كتب المادة", n.img, () => go(null, n));
 
@@ -394,159 +390,68 @@ $("close").onclick = () => history.back();
 window.onpopstate = e => {
   closeBook();
   const s = e.state || {};
-  node = s.node ? nodes.get(s.node) : null;
+  const next = s.node ? nodes.get(s.node) : null;
+  const moved = next !== node;
+  node = next;
   show();
+  if (moved) slide(1);
 };
 $("q").oninput = show;
 
-/* ---- محرك التأثيرات الحركية + تسليم التمرير للشاشة + منع الوميض ---- */
-function attachRubberMotion(card){
-  if (card.dataset.rubberReady) return;
-  card.dataset.rubberReady = "1";
+/* ---- تأثيرات اللمس والتنقل ---- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// الأجهزة الضعيفة: ضغط وتلاشٍ فقط دون إمالة أو لمعان
+const lite = (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 4;
+if (lite) document.documentElement.classList.add("lite");
 
-  // تثبيت البطاقة بعد انتهاء rise حتى لا تعيد الظهور/الاختفاء
-  card.addEventListener("animationend", () => {
-    card.classList.add("rubber-done");
-  }, { once: true });
-
-  let isDown = false;
-  let scrollHandedOff = false;
-  let moved = false;
-  let startX = 0, startY = 0;
-  let cardW = 120, cardH = 120;
-  let grabNx = 0, grabNy = 0;
-
-  let tx = 0, ty = 0, sx = 1, sy = 1, skewX = 0, skewY = 0, press = 0;
-  let vtx = 0, vty = 0, vsx = 0, vsy = 0, vskx = 0, vsky = 0, vp = 0;
-  let targetTx = 0, targetTy = 0, targetSx = 1, targetSy = 1, targetSkx = 0, targetSky = 0, targetP = 0;
-  let animId = null;
-
-  function apply(){
-    const sinkY = press * 5;
-    const expand = press * 0.085;
-    const finalSx = sx + expand;
-    const finalSy = sy - press * 0.055;
-    card.style.transform = `translate3d(${tx.toFixed(2)}px, ${(ty + sinkY).toFixed(2)}px, 0) scale(${finalSx.toFixed(3)}, ${finalSy.toFixed(3)}) skew(${skewX.toFixed(2)}deg, ${skewY.toFixed(2)}deg)`;
-    if (press > 0.01) {
-      const r = (10 + press * 18).toFixed(1);
-      card.style.borderRadius = `${r}px`;
-    } else if (!isDown) {
-      card.style.borderRadius = "";
-    }
-  }
-
-  function step(){
-    const k = 0.22;
-    const d = 0.68;
-
-    vtx = (vtx + (targetTx - tx) * k) * d; tx += vtx;
-    vty = (vty + (targetTy - ty) * k) * d; ty += vty;
-    vsx = (vsx + (targetSx - sx) * k) * d; sx += vsx;
-    vsy = (vsy + (targetSy - sy) * k) * d; sy += vsy;
-    vskx = (vskx + (targetSkx - skewX) * k) * d; skewX += vskx;
-    vsky = (vsky + (targetSky - skewY) * k) * d; skewY += vsky;
-    vp = (vp + (targetP - press) * 0.26) * 0.7; press += vp;
-
-    const moving =
-      Math.abs(vtx) + Math.abs(vty) + Math.abs(vsx) + Math.abs(vsy) +
-      Math.abs(vskx) + Math.abs(vsky) + Math.abs(vp) +
-      Math.abs(targetTx - tx) + Math.abs(targetTy - ty) + Math.abs(targetP - press) > 0.008;
-
-    apply();
-
-    if (moving || (isDown && !scrollHandedOff)) {
-      animId = requestAnimationFrame(step);
-    } else {
-      tx = 0; ty = 0; sx = 1; sy = 1; skewX = 0; skewY = 0; press = 0;
-      card.style.transform = "translate3d(0,0,0)";
-      card.style.borderRadius = "";
-      card.classList.remove("rubber-active");
-      animId = null;
-    }
-  }
-
-  function ensureLoop(){
-    if (!animId) animId = requestAnimationFrame(step);
-  }
-
-  card.addEventListener("pointerdown", e => {
-    isDown = true;
-    scrollHandedOff = false;
-    moved = false;
-    const rect = card.getBoundingClientRect();
-    cardW = rect.width || 120;
-    cardH = rect.height || 120;
-    startX = e.clientX;
-    startY = e.clientY;
-    grabNx = ((e.clientX - rect.left) / cardW) - 0.5;
-    grabNy = ((e.clientY - rect.top) / cardH) - 0.5;
-
-    targetP = 1;
-    card.classList.add("rubber-done", "rubber-active");
-    ensureLoop();
-  });
-
-  window.addEventListener("pointermove", e => {
-    if (!isDown) return;
-    const rawDx = e.clientX - startX;
-    const rawDy = e.clientY - startY;
-    const rawDist = Math.hypot(rawDx, rawDy);
-    if (rawDist > 6) moved = true;
-
-    const maxX = cardW * 0.25;
-    const maxY = cardH * 0.25;
-
-    // إذا تجاوز السحب حد التمطط أو كان عمودياً للتمرير، سلّم التمرير للشاشة مع إبقاء التشوه حتى الإفلات
-    if (!scrollHandedOff && (Math.abs(rawDy) > maxY * 1.15 && Math.abs(rawDy) > Math.abs(rawDx) * 1.25)) {
-      scrollHandedOff = true;
-      card.classList.remove("rubber-active");
-      return;
-    }
-
-    const dx = Math.max(-maxX, Math.min(maxX, rawDx));
-    const dy = Math.max(-maxY, Math.min(maxY, rawDy));
-
-    const nx = dx / maxX;
-    const ny = dy / maxY;
-
-    targetTx = dx * 0.32;
-    targetTy = dy * 0.32;
-    targetSx = 1 + Math.abs(nx) * 0.22 - Math.abs(ny) * 0.08;
-    targetSy = 1 + Math.abs(ny) * 0.22 - Math.abs(nx) * 0.08;
-    targetSkx = nx * (grabNy >= 0 ? -10 : 10) + ny * 3;
-    targetSky = ny * (grabNx >= 0 ? -10 : 10) + nx * 3;
-    ensureLoop();
-  }, { passive: true });
-
-  const release = () => {
-    if (!isDown) return;
-    isDown = false;
-    scrollHandedOff = false;
-    targetTx = 0; targetTy = 0;
-    targetSx = 1; targetSy = 1;
-    targetSkx = 0; targetSky = 0;
-    targetP = 0;
-    ensureLoop();
-  };
-
-  window.addEventListener("pointerup", release);
-  window.addEventListener("pointercancel", release);
-
-  card.addEventListener("click", e => {
-    if (moved) {
-      e.preventDefault();
-      e.stopPropagation();
-      moved = false;
-    }
-  }, true);
+let card = null, box, sx = 0, sy = 0, px = 0, py = 0, frame = 0, dragged = false;
+$("list").addEventListener("pointerdown", e => {
+  card = e.target.closest(".folder, .book");
+  dragged = false;
+  if (!card) return;
+  box = card.getBoundingClientRect();
+  sx = e.clientX; sy = e.clientY;
+  card.classList.add("press");
+});
+function tilt(){
+  frame = 0;
+  if (!card) return;
+  const nx = Math.max(-.5, Math.min(.5, (px - box.left) / box.width - .5));
+  const ny = Math.max(-.5, Math.min(.5, (py - box.top) / box.height - .5));
+  card.style.setProperty("--ry", (nx * 16).toFixed(1) + "deg");
+  card.style.setProperty("--rx", (-ny * 16).toFixed(1) + "deg");
+  card.style.setProperty("--dx", (nx * 8).toFixed(1) + "px");
+  card.style.setProperty("--dy", (ny * 8).toFixed(1) + "px");
 }
-
-function bindAllCards(){
-  document.querySelectorAll("#list .folder, #list .book").forEach(attachRubberMotion);
+addEventListener("pointermove", e => {
+  if (!card) return;
+  if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) dragged = true;
+  px = e.clientX; py = e.clientY;
+  if (!lite && !calm && !frame) frame = requestAnimationFrame(tilt);
+}, {passive: true});
+function release(){
+  if (!card) return;
+  card.classList.remove("press");
+  ["--rx", "--ry", "--dx", "--dy"].forEach(p => card.style.removeProperty(p));
+  card = null;
 }
+addEventListener("pointerup", release);
+addEventListener("pointercancel", release);
+// السحب لا يفتح العنصر
+$("list").addEventListener("click", e => {
+  if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); }
+  dragged = false;
+}, true);
 
-const rubberObserver = new MutationObserver(bindAllCards);
-rubberObserver.observe($("list"), { childList: true, subtree: true });
+// انتقال انسيابي بين المجلدات: side = -1 للدخول و 1 للرجوع
+function slide(side){
+  if (calm) return;
+  for (const part of [$("cats"), $("list")]) {
+    if (part.animate) part.animate(
+      [{opacity: 0, transform: `translateX(${side * 32}px)`}, {opacity: 1, transform: "none"}],
+      {duration: 500, easing: "cubic-bezier(.2,.8,.2,1)"});
+  }
+}
 
 // فتح مجلد مباشرة من صفحات الصفوف: /?n=رقم المجلد
 const start = nodes.get(Number(new URLSearchParams(location.search).get("n")));
