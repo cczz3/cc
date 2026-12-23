@@ -143,9 +143,17 @@ footer{padding-bottom:18px}
 .folder.press,.book.press{--s:.95;border-color:var(--gold-hi);transition:transform .12s ease-out,border-color .12s}
 nav button,.bar button,.actions button,.about a{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 nav button:active,.bar button:active,.actions button:active,.about a:active{transform:scale(.93);transition-duration:.1s}
-#reader{animation:rise .5s ease backwards}
 .lite header h1{animation:none}
 @media(prefers-reduced-motion:reduce){.folder,.book{transform:none}}
+
+/* شكل الكتاب: ارتفاع = 1.5 العرض، والكعب على اليمين */
+main{align-items:start}
+.folder,.book{aspect-ratio:2/3;border-radius:9px 3px 3px 9px;background:linear-gradient(270deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.45) 9px,rgba(255,225,150,.35) 10px,rgba(0,0,0,.35) 12px,transparent 16px),radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2))}
+.folder{min-height:0;padding:12px 20px 12px 10px}
+.book{min-height:min-content;padding:8px 18px 10px 6px}
+.folder::before,.book::before{inset:6px 20px 6px 6px;border-radius:5px 2px 2px 5px}
+.cover{flex:1}
+@media(max-width:599px){.folder{min-height:0;padding:10px 17px 10px 7px}.folder b{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -259,7 +267,7 @@ function go(newCat, newNode){
   $("q").value = "";
   document.activeElement.blur();
   scrollTo(0, 0);
-  show(); slide(-1);
+  show();
 }
 const nodeFolder = n => folder(n.t, n.c.length ? "المجلدات: " + n.c.length : "كتب المادة", n.img, () => go(null, n));
 
@@ -339,7 +347,6 @@ async function showSubject(subject, q, mineTurn){
     if (mineTurn !== turn) return;
     const files = listOf(data).filter(f => has(titleOf(f), q));
     $("list").replaceChildren(...files.map(f => apiCard(f, subject)));
-    if (!calm && $("list").animate) $("list").animate([{opacity: 0}, {opacity: 1}], {duration: 500});
     if (!files.length) {
       $("list").append(el("p", "لا توجد ملفات"));
       if (!q) $("list").append(rawBox(data));
@@ -390,10 +397,8 @@ window.onpopstate = e => {
   closeBook();
   const s = e.state || {};
   const next = s.node ? nodes.get(s.node) : null;
-  const moved = next !== node;
   node = next;
   show();
-  if (moved) slide(1);
 };
 $("q").oninput = show;
 
@@ -441,16 +446,6 @@ $("list").addEventListener("click", e => {
   if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); }
   dragged = false;
 }, true);
-
-// انتقال انسيابي بين المجلدات: side = -1 للدخول و 1 للرجوع
-function slide(side){
-  if (calm) return;
-  for (const part of [$("cats"), $("list")]) {
-    if (part.animate) part.animate(
-      [{opacity: 0, transform: `translateX(${side * 32}px)`}, {opacity: 1, transform: "none"}],
-      {duration: 500, easing: "cubic-bezier(.2,.8,.2,1)"});
-  }
-}
 
 // فتح مجلد مباشرة من صفحات الصفوف: /?n=رقم المجلد
 const start = nodes.get(Number(new URLSearchParams(location.search).get("n")));
