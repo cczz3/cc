@@ -60,12 +60,11 @@ main>:nth-child(4n+4){--leather:#53321a;--leather2:#26150a}
 .slot:nth-child(4n+3) .book{--leather:#172c55;--leather2:#091227}
 .slot:nth-child(4n+4) .book{--leather:#53321a;--leather2:#26150a}
 .folder,.book{position:relative;overflow:hidden;border:1px solid rgba(255,218,140,.35);border-radius:6px 16px 16px 6px;background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.1),transparent 65%),linear-gradient(150deg,var(--leather),var(--leather2));box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),inset -13px 0 0 -12px rgba(255,220,150,.4),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 16px 26px rgba(0,0,0,.6);animation:rise .5s ease backwards}
-.folder{min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px;color:var(--ivory);font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;transition:transform .3s,box-shadow .3s,border-color .3s}
+.folder{min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px;color:var(--ivory);font:inherit;text-align:center;cursor:pointer;overflow-wrap:anywhere;transition:box-shadow .3s,border-color .3s}
 .folder::before,.book::before{content:"";position:absolute;inset:8px 14px 8px 8px;border:1px solid var(--line);outline:1px solid rgba(226,182,90,.2);outline-offset:-4px;border-radius:4px 10px 10px 4px;pointer-events:none}
 .folder::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,232,170,.28),transparent);transform:skewX(-18deg);transition:left .6s}
-.folder:hover,.folder:focus-visible{transform:translateY(-7px);border-color:var(--gold-hi);box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 24px 34px rgba(0,0,0,.65),0 0 26px rgba(255,199,95,.35);outline:none}
+.folder:hover,.folder:focus-visible{border-color:var(--gold-hi);box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.75),-4px 6px 0 -1px #cdbb91,-5px 8px 0 -1px var(--leather2),0 24px 34px rgba(0,0,0,.65),0 0 26px rgba(255,199,95,.35);outline:none}
 .folder:hover::after{left:130%}
-.folder:active{transform:scale(.97)}
 .folder i{width:50px;height:50px;font-size:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff1c4%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e2b65a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8752a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2017C26%2011%2016%2010%207%2013v36c9-3%2019-2%2025%204%206-6%2016-7%2025-4V13c-9-3-19-2-25%204Z%22/%3E%3Cpath%20d%3D%22M32%2017v36M13%2022c5-1%2010%200%2013%202M13%2030c5-1%2010%200%2013%202M13%2038c5-1%2010%200%2013%202M51%2022c-5-1-10%200-13%202M51%2030c-5-1-10%200-13%202M51%2038c-5-1-10%200-13%202%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
 .folder b{font-family:var(--head);font-size:1.2rem;line-height:1.6;color:var(--gold-hi);text-shadow:0 2px 3px rgba(0,0,0,.85)}
 .folder small{font-size:.72rem;color:var(--muted);padding-top:6px;border-top:1px solid var(--line);min-width:60%}
@@ -89,6 +88,10 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;max-
 main>details{grid-column:1/-1}
 main>p{grid-column:1/-1;justify-self:center;margin:10px 0;padding:14px 30px;border:1px solid var(--line);border-radius:40px;background:rgba(16,11,7,.88);color:var(--gold-hi);font-weight:700;text-align:center}
 main p a{color:var(--gold-hi)}
+
+/* التأثيرات الحركية فقط (سحب مطاطي + انضغاط للأسفل + ارتداد انسيابي) */
+.folder,.book{touch-action:none;will-change:transform,border-radius;user-select:none}
+.folder.rubber-active,.book.rubber-active{z-index:20;animation:none!important;transition:none!important}
 
 /* القارئ */
 #reader{position:fixed;inset:0;z-index:10;background:rgba(12,8,5,.97);display:flex;flex-direction:column}
@@ -378,6 +381,145 @@ window.onpopstate = e => {
   show();
 };
 $("q").oninput = show;
+
+/* ---- محرك التأثيرات الحركية المطاطية فقط (انضغاط + تشوه سحب + ارتداد انسيابي) ---- */
+function attachRubberMotion(card){
+  if (card.dataset.rubberReady) return;
+  card.dataset.rubberReady = "1";
+
+  let isDown = false;
+  let moved = false;
+  let startX = 0, startY = 0;
+  let cardW = 120, cardH = 120;
+  let grabNx = 0, grabNy = 0;
+
+  // القيم الحالية والمستهدفة + السرعات لفيزياء النابض
+  let tx = 0, ty = 0, sx = 1, sy = 1, skewX = 0, skewY = 0, press = 0;
+  let vtx = 0, vty = 0, vsx = 0, vsy = 0, vskx = 0, vsky = 0, vp = 0;
+  let targetTx = 0, targetTy = 0, targetSx = 1, targetSy = 1, targetSkx = 0, targetSky = 0, targetP = 0;
+  let animId = null;
+
+  function apply(){
+    const sinkY = press * 5; // هبوط للأسفل عند الضغط
+    const expand = press * 0.085; // اتساع للجوانب عند الضغط
+    const finalSx = sx + expand;
+    const finalSy = sy - press * 0.055;
+    card.style.transform = `translate3d(${tx.toFixed(2)}px, ${(ty + sinkY).toFixed(2)}px, 0) scale(${finalSx.toFixed(3)}, ${finalSy.toFixed(3)}) skew(${skewX.toFixed(2)}deg, ${skewY.toFixed(2)}deg)`;
+    // تقوس مطاطي دائري خفيف عند الضغط
+    if (press > 0.01) {
+      const r = (10 + press * 18).toFixed(1);
+      card.style.borderRadius = `${r}px`;
+    } else {
+      card.style.borderRadius = "";
+    }
+  }
+
+  function step(){
+    const k = 0.22; // قوة الشد
+    const d = 0.68; // التخميد الانسيابي
+
+    vtx = (vtx + (targetTx - tx) * k) * d; tx += vtx;
+    vty = (vty + (targetTy - ty) * k) * d; ty += vty;
+    vsx = (vsx + (targetSx - sx) * k) * d; sx += vsx;
+    vsy = (vsy + (targetSy - sy) * k) * d; sy += vsy;
+    vskx = (vskx + (targetSkx - skewX) * k) * d; skewX += vskx;
+    vsky = (vsky + (targetSky - skewY) * k) * d; skewY += vsky;
+    vp = (vp + (targetP - press) * 0.26) * 0.7; press += vp;
+
+    const moving =
+      Math.abs(vtx) + Math.abs(vty) + Math.abs(vsx) + Math.abs(vsy) +
+      Math.abs(vskx) + Math.abs(vsky) + Math.abs(vp) +
+      Math.abs(targetTx - tx) + Math.abs(targetTy - ty) + Math.abs(targetP - press) > 0.008;
+
+    apply();
+
+    if (moving || isDown) {
+      animId = requestAnimationFrame(step);
+    } else {
+      tx = 0; ty = 0; sx = 1; sy = 1; skewX = 0; skewY = 0; press = 0;
+      card.style.transform = "";
+      card.style.borderRadius = "";
+      card.classList.remove("rubber-active");
+      animId = null;
+    }
+  }
+
+  function ensureLoop(){
+    if (!animId) animId = requestAnimationFrame(step);
+  }
+
+  card.addEventListener("pointerdown", e => {
+    isDown = true;
+    moved = false;
+    const rect = card.getBoundingClientRect();
+    cardW = rect.width || 120;
+    cardH = rect.height || 120;
+    startX = e.clientX;
+    startY = e.clientY;
+    grabNx = ((e.clientX - rect.left) / cardW) - 0.5;
+    grabNy = ((e.clientY - rect.top) / cardH) - 0.5;
+
+    targetP = 1; // انضغاط للأسفل + اتساع للجوانب
+    card.classList.add("rubber-active");
+    ensureLoop();
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!isDown) return;
+    let dx = e.clientX - startX;
+    let dy = e.clientY - startY;
+    const rawDist = Math.hypot(dx, dy);
+    if (rawDist > 6) moved = true;
+
+    // الحد الأقصى للامتطاط = ربع حجم البطاقة
+    const maxX = cardW * 0.25;
+    const maxY = cardH * 0.25;
+    dx = Math.max(-maxX, Math.min(maxX, dx));
+    dy = Math.max(-maxY, Math.min(maxY, dy));
+
+    const nx = dx / maxX;
+    const ny = dy / maxY;
+
+    // البطاقة شبه ثابتة مع انزياح خفيف وتشوه مطاطي حسب اتجاه ومكان السحب
+    targetTx = dx * 0.32;
+    targetTy = dy * 0.32;
+    targetSx = 1 + Math.abs(nx) * 0.22 - Math.abs(ny) * 0.08;
+    targetSy = 1 + Math.abs(ny) * 0.22 - Math.abs(nx) * 0.08;
+    targetSkx = nx * (grabNy >= 0 ? -10 : 10) + ny * 3;
+    targetSky = ny * (grabNx >= 0 ? -10 : 10) + nx * 3;
+    ensureLoop();
+  });
+
+  const release = () => {
+    if (!isDown) return;
+    isDown = false;
+    targetTx = 0; targetTy = 0;
+    targetSx = 1; targetSy = 1;
+    targetSkx = 0; targetSky = 0;
+    targetP = 0;
+    ensureLoop();
+  };
+
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+
+  // منع فتح المجلد/الكتاب عند السحب المطاطي المتعمد
+  card.addEventListener("click", e => {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }, true);
+}
+
+function bindAllCards(){
+  document.querySelectorAll("#list .folder, #list .book").forEach(attachRubberMotion);
+}
+
+const rubberObserver = new MutationObserver(bindAllCards);
+rubberObserver.observe($("list"), { childList: true, subtree: true });
+
 history.replaceState(null, "");
 show();
 </script>
